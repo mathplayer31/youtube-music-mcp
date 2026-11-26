@@ -1,0 +1,27 @@
+{
+  "name": "youtube-music-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets Claude search songs and edit your YouTube Music playlists through the official YouTube Data API.",
+  "type": "module",
+  "bin": {
+    "youtube-music-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "auth": "node dist/auth.js",
+    "test": "tsc && node --test dist/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2"
+  }
+}
