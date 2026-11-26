@@ -45,7 +45,9 @@ server.registerTool(
 
 server.registerTool(
   "get_playlist",
-  { description: "List the tracks of a playlist, in order.", inputSchema: { playlist: playlistArg }, annotations: { readOnlyHint: true } },
+  {
+    description: "List the tracks of a playlist, in order. YouTube takes up to ~15 s to show recent changes, so a read right after an edit can be stale.",
+    inputSchema: { playlist: playlistArg }, annotations: { readOnlyHint: true } },
   async ({ playlist }) => {
     const items = await listAll("/playlistItems", { part: "snippet,contentDetails", playlistId: playlistId(playlist) });
     return result(
@@ -128,7 +130,8 @@ server.registerTool(
 server.registerTool(
   "remove_tracks",
   {
-    description: "Remove tracks from a playlist (every occurrence of each given track).",
+    description:
+      "Remove tracks from a playlist (every occurrence of each given track). Tracks added in the last ~15 s may not be found yet: YouTube's reads lag behind writes.",
     inputSchema: { playlist: playlistArg, tracks: tracksArg },
     annotations: { destructiveHint: true },
   },
